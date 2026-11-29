@@ -30,6 +30,7 @@ from cascade.tier0.constant_mining import extract_constants
 from cascade.tier0.opcode_absence import ALL_OUTCOMES, Program
 from cascade.tier0.opcode_absence import analyse as find_fault_sites
 from cascade.tier1 import Result, analyse_method
+from cascade.tier2 import SEED as TIER2_SEED
 from cascade.tier2 import Tier2Result, run_tier2
 
 
@@ -59,7 +60,27 @@ class Cascade:
         self.bc = jpamb.Bytecode(suite, eff, {})
         self.program = Program(suite, eff)
 
-    def run(self, methodid: str | jvm.AbsMethodID, fuzz: bool = False) -> CascadeResult:
+    def run(
+        self,
+        methodid: str | jvm.AbsMethodID,
+        fuzz: bool = False,
+        *,
+        seed: int = TIER2_SEED,
+        use_widening_k: bool = True,
+        use_k_seeding: bool = True,
+        use_focus: bool = True,
+        force_all_tiers: bool = False,
+    ) -> CascadeResult:
+        """Run the cascade. The keyword-only arguments only matter for the
+        evaluation (cascade.eval.ablation, cascade.eval.runtime):
+
+            seed             which fuzzer seed Tier 2 mutates from
+            use_widening_k   False: Tier 1 widens straight to +-inf, ignoring K
+            use_k_seeding    False: Tier 2's dictionary gets no mined ints
+            use_focus        False: Tier 2 ignores Tier 1's alarm PCs
+            force_all_tiers  True: run every tier even once a query is decided,
+                              to measure the cost the cascade's early exit avoids
+        """
         if isinstance(methodid, str):
             methodid = jpamb.parse_methodid(methodid)
         verdicts = {q: Verdict("undecided") for q in jpamb.QUERIES}
@@ -73,19 +94,28 @@ class Cascade:
         result = CascadeResult(methodid, verdicts, constants)
         result.seconds[0] = time.perf_counter() - start
 
-        if result.undecided():
+        if result.undecided() or force_all_tiers:
             start = time.perf_counter()
             with contextlib.redirect_stderr(io.StringIO()):
-                tier1 = analyse_method(methodid, self.bc, constants=constants)
+                tier1 = analyse_method(
+                    methodid, self.bc, constants=constants if use_widening_k else set()
+                )
             for query in result.undecided():
                 if tier1.proven(query):
                     verdicts[query] = Verdict("no", tier=1)
             result.tier1 = tier1
             result.seconds[1] = time.perf_counter() - start
 
-        if fuzz and result.undecided():
+        if fuzz and (result.undecided() or force_all_tiers):
             start = time.perf_counter()
-            tier2 = run_tier2(self.bc, result)
+            tier2 = run_tier2(
+                self.bc,
+                result,
+                seed=seed,
+                use_k_seeding=use_k_seeding,
+                use_focus=use_focus,
+                force=force_all_tiers,
+            )
             for query, answer in tier2.answers.items():
                 verdicts[query] = Verdict(answer, tier=2)
             result.tier2 = tier2

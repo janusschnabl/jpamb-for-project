@@ -3,6 +3,7 @@
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+import jpamb
 from fuzzer import FuzzResult, Witness, fuzz
 from mutators import Dictionary
 
@@ -38,18 +39,29 @@ def run_tier2(
     budget: int = BUDGET,
     seed: int = SEED,
     time_limit: float | None = TIME_LIMIT,
+    *,
+    use_k_seeding: bool = True,
+    use_focus: bool = True,
+    force: bool = False,
 ) -> Tier2Result:
+    """use_k_seeding and use_focus are ablation switches for the evaluation
+    (cascade.eval.ablation): False drops that forwarded fact without touching
+    anything else. force runs the fuzzer even when nothing is undecided, to
+    cost what a non-cascading pipeline would have spent on this method
+    (cascade.eval.runtime); its answers are not meant to be trusted."""
     queries = result.undecided()
     if not queries:
-        return Tier2Result({}, {}, None, None)
+        if not force:
+            return Tier2Result({}, {}, None, None)
+        queries = list(jpamb.QUERIES)
 
     methodid = result.methodid
     strings = extract_string_constants(bc.getmethod(methodid).opcodes)
     dictionary = Dictionary(
-        ints=tuple(sorted(result.constants)),
+        ints=tuple(sorted(result.constants)) if use_k_seeding else (),
         strings=tuple(sorted(strings)),
     )
-    focus = alarm_pcs(result, queries)
+    focus = alarm_pcs(result, queries) if use_focus else None
     fuzzed = fuzz(
         bc, methodid, budget, seed, dictionary, focus=focus, time_limit=time_limit
     )

@@ -9,4 +9,4 @@ tier2.answers["divide by zero"]     "yes"
 tier2.witnesses["divide by zero"]   the input that causes it
 """
 
-from .fuzzing import Tier2Result, run_tier2
+from .fuzzing import SEED, Tier2Result, run_tier2
