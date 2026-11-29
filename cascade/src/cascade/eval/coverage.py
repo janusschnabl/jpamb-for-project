@@ -13,13 +13,15 @@ import contextlib
 import io
 from pathlib import Path
 
-import jpamb
-
 from cascade.pipeline import Cascade
 from cascade.tier3.guards import candidates, over_rejections
 from cascade.tier3.run import case_methods
 
 ROOT = Path(__file__).parents[4]
+
+# The three outcomes the proposal and the paper's Table 3 score. ok, null
+# pointer and non-termination are explicitly out of scope.
+IN_SCOPE = {"divide by zero", "out of bounds", "assertion error"}
 
 
 def ground_truth() -> dict[str, set[str]]:
@@ -51,7 +53,7 @@ def main():
             if not over_rejections(g, observed):
                 guard_kept_for[key].add(g.error)
 
-        for query in jpamb.QUERIES:
+        for query in IN_SCOPE:
             v = result.verdicts[query]
             happens = query in real
             if v.answer == "no":
