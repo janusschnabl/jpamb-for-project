@@ -167,6 +167,10 @@ OPPOSITE = {
     jvm.CmpOpr.Ge: jvm.CmpOpr.Lt,
     jvm.CmpOpr.Gt: jvm.CmpOpr.Le,
     jvm.CmpOpr.Le: jvm.CmpOpr.Gt,
+    # Is is reference identity (ifnull, if_acmpeq); it carries no information
+    # about an int interval, so both branches keep it unchanged (sound, just
+    # imprecise) rather than narrowing either one.
+    jvm.CmpOpr.Is: jvm.CmpOpr.Is,
 }
 
 
@@ -195,6 +199,10 @@ def _assume(a: Interval, b: Interval, opr: jvm.CmpOpr) -> Branch:
         case jvm.CmpOpr.Ne:
             a2 = _remove(a, b.min) if b.min == b.max else a
             b2 = _remove(b, a.min) if a.min == a.max else b
+        case jvm.CmpOpr.Is:
+            # Reference identity has no meaning for an int interval; assume
+            # the worst and narrow nothing.
+            a2, b2 = a, b
 
     if a2.is_bot or b2.is_bot:
         return Branch(bot, bot)

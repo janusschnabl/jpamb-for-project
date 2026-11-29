@@ -15,12 +15,15 @@ compared with a Mann-Whitney U test (cascade.eval.stats).
 
 import contextlib
 import io
+import statistics
+import sys
+import time
 
 from cascade.eval.stats import mannwhitneyu
 from cascade.pipeline import Cascade
 from cascade.tier3.run import case_methods
 
-SEEDS = range(10)
+SEEDS = range(5)
 
 
 def widening_ablation(cascade: Cascade, methods: list) -> None:
@@ -50,7 +53,9 @@ def fuzz_ablation(cascade: Cascade, stressed: list, name: str, **disable) -> Non
     per_seed_base = []
     per_seed_ablated = []
 
+    print(f"--- {name}: {len(stressed)} stressed methods x {len(SEEDS)} seeds ---", flush=True)
     for seed in SEEDS:
+        start = time.perf_counter()
         base_total = 0
         ablated_total = 0
         for mid in stressed:
@@ -61,14 +66,20 @@ def fuzz_ablation(cascade: Cascade, stressed: list, name: str, **disable) -> Non
             ablated_total += len(ablated.tier2.answers) if ablated.tier2 else 0
         per_seed_base.append(base_total)
         per_seed_ablated.append(ablated_total)
+        elapsed = time.perf_counter() - start
+        print(
+            f"  seed {seed}: with={base_total} without={ablated_total}  ({elapsed:.1f}s)",
+            flush=True,
+            file=sys.stderr,
+        )
 
     u, p = mannwhitneyu(per_seed_base, per_seed_ablated)
     print(f"=== {name}, Tier 2, {len(stressed)} stressed methods, {len(SEEDS)} seeds ===")
     print(f"queries resolved per seed, with the fact:    {per_seed_base}")
     print(f"queries resolved per seed, without the fact: {per_seed_ablated}")
     print(
-        f"median {sum(per_seed_base) / len(per_seed_base):.1f} vs "
-        f"{sum(per_seed_ablated) / len(per_seed_ablated):.1f}, "
+        f"median {statistics.median(per_seed_base)} vs "
+        f"{statistics.median(per_seed_ablated)}, "
         f"Mann-Whitney U={u:.1f}, p={p:.4f}"
     )
     print()
@@ -77,11 +88,13 @@ def fuzz_ablation(cascade: Cascade, stressed: list, name: str, **disable) -> Non
 def main():
     cascade = Cascade()
     methods = list(case_methods(cascade))
+    print(f"{len(methods)} case methods", flush=True)
 
     widening_ablation(cascade, methods)
 
     with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
         stressed = [mid for mid in methods if cascade.run(mid).undecided()]
+    print(f"{len(stressed)} stressed (left undecided after Tiers 0-1)", flush=True)
 
     fuzz_ablation(cascade, stressed, "K-seeding (fuzzer dictionary)", use_k_seeding=False)
     fuzz_ablation(cascade, stressed, "Focused coverage (alarm PCs)", use_focus=False)

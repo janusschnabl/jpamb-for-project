@@ -62,9 +62,17 @@ def run_tier2(
         strings=tuple(sorted(strings)),
     )
     focus = alarm_pcs(result, queries) if use_focus else None
-    fuzzed = fuzz(
-        bc, methodid, budget, seed, dictionary, focus=focus, time_limit=time_limit
-    )
+    try:
+        fuzzed = fuzz(
+            bc, methodid, budget, seed, dictionary, focus=focus, time_limit=time_limit
+        )
+    except NotImplementedError:
+        # The fuzzer (solutions/fuzzer) has no default/mutated value for one
+        # of this method's parameter types (e.g. jpamb.utils.Smith) and
+        # cannot construct an initial input at all. Assume the worst, as
+        # Tier 0 does for anything it cannot see through: leave these
+        # queries undecided instead of crashing the cascade.
+        return Tier2Result({}, {}, None, focus)
 
     seen = {outcome for _, outcome in fuzzed.observed}
     parameterless = len(methodid.extension.params) == 0

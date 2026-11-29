@@ -633,31 +633,31 @@
         "exceptions": [],
         "lines": [
           {
-            "line": 30,
+            "line": 40,
             "offset": 0
           },
           {
-            "line": 31,
+            "line": 41,
             "offset": 5
           },
           {
-            "line": 32,
+            "line": 42,
             "offset": 7
           },
           {
-            "line": 33,
+            "line": 43,
             "offset": 12
           },
           {
-            "line": 34,
+            "line": 44,
             "offset": 14
           },
           {
-            "line": 35,
+            "line": 45,
             "offset": 17
           },
           {
-            "line": 37,
+            "line": 47,
             "offset": 24
           }
         ],
@@ -819,7 +819,7 @@
           {
             "offset": 17,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -909,7 +909,7 @@
           {
             "offset": 37,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -999,7 +999,7 @@
           {
             "offset": 57,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -1089,7 +1089,7 @@
           {
             "offset": 77,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -1179,7 +1179,7 @@
           {
             "offset": 97,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -1269,7 +1269,7 @@
           {
             "offset": 117,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -1357,7 +1357,7 @@
           {
             "offset": 136,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -1445,7 +1445,7 @@
           {
             "offset": 155,
             "opr": "goto",
-            "target": 88
+            "target": 97
           },
           {
             "index": 0,
@@ -1533,21 +1533,109 @@
           {
             "offset": 174,
             "opr": "goto",
-            "target": 88
+            "target": 97
+          },
+          {
+            "index": 0,
+            "offset": 177,
+            "opr": "load",
+            "type": "ref"
+          },
+          {
+            "offset": 178,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/utils/Smith"
+              }
+            }
+          },
+          {
+            "access": "virtual",
+            "method": {
+              "args": [
+                {
+                  "kind": "class",
+                  "name": "java/lang/Object"
+                }
+              ],
+              "name": "equals",
+              "ref": {
+                "kind": "class",
+                "name": "java/lang/Object"
+              },
+              "returns": "boolean"
+            },
+            "offset": 180,
+            "opr": "invoke"
+          },
+          {
+            "condition": "eq",
+            "offset": 183,
+            "opr": "ifz",
+            "target": 90
+          },
+          {
+            "index": 1,
+            "offset": 186,
+            "opr": "load",
+            "type": "ref"
+          },
+          {
+            "offset": 187,
+            "opr": "push",
+            "value": {
+              "type": "string",
+              "value": "Ljpamb/utils/Smith;"
+            }
+          },
+          {
+            "access": "virtual",
+            "method": {
+              "args": [
+                {
+                  "kind": "class",
+                  "name": "java/lang/String"
+                }
+              ],
+              "name": "append",
+              "ref": {
+                "kind": "class",
+                "name": "java/lang/StringBuilder"
+              },
+              "returns": {
+                "kind": "class",
+                "name": "java/lang/StringBuilder"
+              }
+            },
+            "offset": 189,
+            "opr": "invoke"
+          },
+          {
+            "offset": 192,
+            "opr": "pop",
+            "words": 1
+          },
+          {
+            "offset": 193,
+            "opr": "goto",
+            "target": 97
           },
           {
             "class": "java/lang/RuntimeException",
-            "offset": 177,
+            "offset": 196,
             "opr": "new"
           },
           {
-            "offset": 180,
+            "offset": 199,
             "opr": "dup",
             "words": 1
           },
           {
             "index": 0,
-            "offset": 181,
+            "offset": 200,
             "opr": "load",
             "type": "ref"
           },
@@ -1565,7 +1653,7 @@
                 "name": "java/lang/String"
               }
             },
-            "offset": 182,
+            "offset": 201,
             "opr": "invoke"
           },
           {
@@ -1584,7 +1672,7 @@
                 "name": "java/lang/String"
               }
             },
-            "offset": 185,
+            "offset": 204,
             "opr": "invoke"
           },
           {
@@ -1604,15 +1692,15 @@
               },
               "returns": null
             },
-            "offset": 190,
+            "offset": 209,
             "opr": "invoke"
           },
           {
-            "offset": 193,
+            "offset": 212,
             "opr": "throw"
           },
           {
-            "offset": 194,
+            "offset": 213,
             "opr": "return",
             "type": null
           }
@@ -1620,84 +1708,92 @@
         "exceptions": [],
         "lines": [
           {
-            "line": 42,
+            "line": 52,
             "offset": 0
           },
           {
-            "line": 43,
+            "line": 53,
             "offset": 4
           },
           {
-            "line": 44,
+            "line": 54,
             "offset": 9
           },
           {
-            "line": 45,
+            "line": 55,
             "offset": 13
           },
           {
-            "line": 46,
+            "line": 56,
             "offset": 18
           },
           {
-            "line": 47,
+            "line": 57,
             "offset": 22
           },
           {
-            "line": 48,
+            "line": 58,
             "offset": 27
           },
           {
-            "line": 49,
+            "line": 59,
             "offset": 31
           },
           {
-            "line": 50,
+            "line": 60,
             "offset": 36
           },
           {
-            "line": 51,
+            "line": 61,
             "offset": 40
           },
           {
-            "line": 52,
+            "line": 62,
             "offset": 45
           },
           {
-            "line": 53,
+            "line": 63,
             "offset": 49
           },
           {
-            "line": 54,
+            "line": 64,
             "offset": 54
           },
           {
-            "line": 55,
+            "line": 65,
             "offset": 58
           },
           {
-            "line": 56,
+            "line": 66,
             "offset": 63
           },
           {
-            "line": 57,
+            "line": 67,
             "offset": 67
           },
           {
-            "line": 58,
+            "line": 68,
             "offset": 72
           },
           {
-            "line": 59,
+            "line": 69,
             "offset": 76
           },
           {
-            "line": 61,
+            "line": 70,
             "offset": 81
           },
           {
-            "line": 63,
-            "offset": 88
+            "line": 71,
+            "offset": 85
+          },
+          {
+            "line": 73,
+            "offset": 90
+          },
+          {
+            "line": 75,
+            "offset": 97
           }
         ],
         "max_locals": 2,
@@ -1740,7 +1836,11 @@
             "type": "same"
           },
           {
-            "index": 88,
+            "index": 90,
+            "type": "same"
+          },
+          {
+            "index": 97,
             "type": "same"
           }
         ]
@@ -2140,35 +2240,35 @@
         "exceptions": [],
         "lines": [
           {
-            "line": 66,
+            "line": 78,
             "offset": 0
           },
           {
-            "line": 67,
+            "line": 79,
             "offset": 4
           },
           {
-            "line": 68,
+            "line": 80,
             "offset": 8
           },
           {
-            "line": 69,
+            "line": 81,
             "offset": 23
           },
           {
-            "line": 68,
+            "line": 80,
             "offset": 26
           },
           {
-            "line": 71,
+            "line": 83,
             "offset": 28
           },
           {
-            "line": 72,
+            "line": 84,
             "offset": 32
           },
           {
-            "line": 73,
+            "line": 85,
             "offset": 36
           }
         ],
@@ -2330,7 +2430,7 @@
             "condition": "ge",
             "offset": 15,
             "opr": "if",
-            "target": 84
+            "target": 93
           },
           {
             "index": 0,
@@ -2361,7 +2461,7 @@
             "opr": "invoke"
           },
           {
-            "default": 82,
+            "default": 91,
             "offset": 23,
             "opr": "lookupswitch",
             "targets": [
@@ -2383,7 +2483,7 @@
               },
               {
                 "key": 91,
-                "target": 63
+                "target": 72
               }
             ]
           },
@@ -2434,7 +2534,7 @@
           {
             "offset": 82,
             "opr": "goto",
-            "target": 82
+            "target": 91
           },
           {
             "index": 1,
@@ -2483,7 +2583,7 @@
           {
             "offset": 95,
             "opr": "goto",
-            "target": 82
+            "target": 91
           },
           {
             "index": 1,
@@ -2532,7 +2632,7 @@
           {
             "offset": 108,
             "opr": "goto",
-            "target": 82
+            "target": 91
           },
           {
             "amount": 1,
@@ -2582,7 +2682,7 @@
             "condition": "ge",
             "offset": 121,
             "opr": "if",
-            "target": 82
+            "target": 91
           },
           {
             "index": 0,
@@ -2624,7 +2724,7 @@
             "condition": "ne",
             "offset": 131,
             "opr": "if",
-            "target": 61
+            "target": 70
           },
           {
             "index": 0,
@@ -2754,20 +2854,106 @@
           {
             "offset": 161,
             "opr": "goto",
-            "target": 82
+            "target": 91
+          },
+          {
+            "index": 4,
+            "offset": 164,
+            "opr": "load",
+            "type": "ref"
+          },
+          {
+            "offset": 166,
+            "opr": "push",
+            "value": {
+              "type": "string",
+              "value": "jpamb/utils/Smith"
+            }
+          },
+          {
+            "access": "virtual",
+            "method": {
+              "args": [
+                {
+                  "kind": "class",
+                  "name": "java/lang/Object"
+                }
+              ],
+              "name": "equals",
+              "ref": {
+                "kind": "class",
+                "name": "java/lang/String"
+              },
+              "returns": "boolean"
+            },
+            "offset": 168,
+            "opr": "invoke"
+          },
+          {
+            "condition": "eq",
+            "offset": 171,
+            "opr": "ifz",
+            "target": 64
+          },
+          {
+            "index": 1,
+            "offset": 174,
+            "opr": "load",
+            "type": "ref"
+          },
+          {
+            "offset": 175,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/utils/Smith"
+              }
+            }
+          },
+          {
+            "access": "interface",
+            "method": {
+              "args": [
+                {
+                  "kind": "class",
+                  "name": "java/lang/Object"
+                }
+              ],
+              "name": "add",
+              "ref": {
+                "kind": "class",
+                "name": "java/util/List"
+              },
+              "returns": "boolean"
+            },
+            "offset": 177,
+            "opr": "invoke",
+            "stack_size": 2
+          },
+          {
+            "offset": 182,
+            "opr": "pop",
+            "words": 1
+          },
+          {
+            "offset": 183,
+            "opr": "goto",
+            "target": 91
           },
           {
             "class": "jpamb/utils/InputParser$ParseError",
-            "offset": 164,
+            "offset": 186,
             "opr": "new"
           },
           {
-            "offset": 167,
+            "offset": 189,
             "opr": "dup",
             "words": 1
           },
           {
-            "offset": 168,
+            "offset": 190,
             "opr": "push",
             "value": {
               "type": "string",
@@ -2776,7 +2962,7 @@
           },
           {
             "index": 4,
-            "offset": 170,
+            "offset": 192,
             "opr": "load",
             "type": "ref"
           },
@@ -2801,39 +2987,39 @@
               },
               "returns": null
             },
-            "offset": 172,
+            "offset": 194,
             "opr": "invoke"
           },
           {
-            "offset": 175,
+            "offset": 197,
             "opr": "throw"
           },
           {
             "amount": 1,
             "index": 2,
-            "offset": 176,
+            "offset": 198,
             "opr": "incr"
           },
           {
-            "offset": 179,
+            "offset": 201,
             "opr": "goto",
             "target": 32
           },
           {
             "amount": 1,
             "index": 2,
-            "offset": 182,
+            "offset": 204,
             "opr": "incr"
           },
           {
             "index": 0,
-            "offset": 185,
+            "offset": 207,
             "opr": "load",
             "type": "ref"
           },
           {
             "index": 2,
-            "offset": 186,
+            "offset": 208,
             "opr": "load",
             "type": "int"
           },
@@ -2850,121 +3036,27 @@
               },
               "returns": "char"
             },
-            "offset": 187,
+            "offset": 209,
             "opr": "invoke"
           },
           {
-            "default": 82,
-            "offset": 190,
+            "default": 91,
+            "offset": 212,
             "opr": "lookupswitch",
             "targets": [
               {
                 "key": 67,
-                "target": 78
+                "target": 87
               },
               {
                 "key": 73,
-                "target": 68
+                "target": 77
               },
               {
                 "key": 90,
-                "target": 73
+                "target": 82
               }
             ]
-          },
-          {
-            "index": 1,
-            "offset": 224,
-            "opr": "load",
-            "type": "ref"
-          },
-          {
-            "offset": 225,
-            "opr": "push",
-            "value": {
-              "type": "class",
-              "value": {
-                "kind": "array",
-                "type": "int"
-              }
-            }
-          },
-          {
-            "access": "interface",
-            "method": {
-              "args": [
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                }
-              ],
-              "name": "add",
-              "ref": {
-                "kind": "class",
-                "name": "java/util/List"
-              },
-              "returns": "boolean"
-            },
-            "offset": 227,
-            "opr": "invoke",
-            "stack_size": 2
-          },
-          {
-            "offset": 232,
-            "opr": "pop",
-            "words": 1
-          },
-          {
-            "offset": 233,
-            "opr": "goto",
-            "target": 82
-          },
-          {
-            "index": 1,
-            "offset": 236,
-            "opr": "load",
-            "type": "ref"
-          },
-          {
-            "offset": 237,
-            "opr": "push",
-            "value": {
-              "type": "class",
-              "value": {
-                "kind": "array",
-                "type": "boolean"
-              }
-            }
-          },
-          {
-            "access": "interface",
-            "method": {
-              "args": [
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                }
-              ],
-              "name": "add",
-              "ref": {
-                "kind": "class",
-                "name": "java/util/List"
-              },
-              "returns": "boolean"
-            },
-            "offset": 239,
-            "opr": "invoke",
-            "stack_size": 2
-          },
-          {
-            "offset": 244,
-            "opr": "pop",
-            "words": 1
-          },
-          {
-            "offset": 245,
-            "opr": "goto",
-            "target": 82
           },
           {
             "index": 1,
@@ -2979,7 +3071,7 @@
               "type": "class",
               "value": {
                 "kind": "array",
-                "type": "char"
+                "type": "int"
               }
             }
           },
@@ -3009,19 +3101,113 @@
             "words": 1
           },
           {
+            "offset": 257,
+            "opr": "goto",
+            "target": 91
+          },
+          {
+            "index": 1,
+            "offset": 260,
+            "opr": "load",
+            "type": "ref"
+          },
+          {
+            "offset": 261,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "array",
+                "type": "boolean"
+              }
+            }
+          },
+          {
+            "access": "interface",
+            "method": {
+              "args": [
+                {
+                  "kind": "class",
+                  "name": "java/lang/Object"
+                }
+              ],
+              "name": "add",
+              "ref": {
+                "kind": "class",
+                "name": "java/util/List"
+              },
+              "returns": "boolean"
+            },
+            "offset": 263,
+            "opr": "invoke",
+            "stack_size": 2
+          },
+          {
+            "offset": 268,
+            "opr": "pop",
+            "words": 1
+          },
+          {
+            "offset": 269,
+            "opr": "goto",
+            "target": 91
+          },
+          {
+            "index": 1,
+            "offset": 272,
+            "opr": "load",
+            "type": "ref"
+          },
+          {
+            "offset": 273,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "array",
+                "type": "char"
+              }
+            }
+          },
+          {
+            "access": "interface",
+            "method": {
+              "args": [
+                {
+                  "kind": "class",
+                  "name": "java/lang/Object"
+                }
+              ],
+              "name": "add",
+              "ref": {
+                "kind": "class",
+                "name": "java/util/List"
+              },
+              "returns": "boolean"
+            },
+            "offset": 275,
+            "opr": "invoke",
+            "stack_size": 2
+          },
+          {
+            "offset": 280,
+            "opr": "pop",
+            "words": 1
+          },
+          {
             "amount": 1,
             "index": 2,
-            "offset": 257,
+            "offset": 281,
             "opr": "incr"
           },
           {
-            "offset": 260,
+            "offset": 284,
             "opr": "goto",
             "target": 6
           },
           {
             "index": 1,
-            "offset": 263,
+            "offset": 287,
             "opr": "load",
             "type": "ref"
           },
@@ -3036,13 +3222,13 @@
               },
               "returns": "int"
             },
-            "offset": 264,
+            "offset": 288,
             "opr": "invoke",
             "stack_size": 1
           },
           {
             "dim": 1,
-            "offset": 269,
+            "offset": 293,
             "opr": "newarray",
             "type": {
               "kind": "class",
@@ -3051,19 +3237,19 @@
           },
           {
             "index": 2,
-            "offset": 272,
+            "offset": 296,
             "opr": "store",
             "type": "ref"
           },
           {
             "index": 1,
-            "offset": 273,
+            "offset": 297,
             "opr": "load",
             "type": "ref"
           },
           {
             "index": 2,
-            "offset": 274,
+            "offset": 298,
             "opr": "load",
             "type": "ref"
           },
@@ -3092,23 +3278,23 @@
                 }
               }
             },
-            "offset": 275,
+            "offset": 299,
             "opr": "invoke",
             "stack_size": 2
           },
           {
-            "offset": 280,
+            "offset": 304,
             "opr": "pop",
             "words": 1
           },
           {
             "index": 2,
-            "offset": 281,
+            "offset": 305,
             "opr": "load",
             "type": "ref"
           },
           {
-            "offset": 282,
+            "offset": 306,
             "opr": "return",
             "type": "ref"
           }
@@ -3116,124 +3302,136 @@
         "exceptions": [],
         "lines": [
           {
-            "line": 77,
+            "line": 89,
             "offset": 0
           },
           {
-            "line": 78,
+            "line": 90,
             "offset": 4
           },
           {
-            "line": 79,
+            "line": 91,
             "offset": 10
           },
           {
-            "line": 81,
+            "line": 93,
             "offset": 14
           },
           {
-            "line": 82,
+            "line": 94,
             "offset": 18
           },
           {
-            "line": 85,
+            "line": 97,
             "offset": 19
           },
           {
-            "line": 86,
+            "line": 98,
             "offset": 23
           },
           {
-            "line": 89,
+            "line": 101,
             "offset": 24
           },
           {
-            "line": 90,
+            "line": 102,
             "offset": 28
           },
           {
-            "line": 93,
+            "line": 105,
             "offset": 29
           },
           {
-            "line": 94,
+            "line": 106,
             "offset": 30
           },
           {
-            "line": 95,
+            "line": 107,
             "offset": 32
           },
           {
-            "line": 96,
+            "line": 108,
             "offset": 36
           },
           {
-            "line": 97,
+            "line": 109,
             "offset": 41
           },
           {
-            "line": 98,
+            "line": 110,
             "offset": 46
           },
           {
-            "line": 99,
+            "line": 111,
             "offset": 50
           },
           {
-            "line": 100,
+            "line": 112,
             "offset": 54
           },
           {
-            "line": 102,
+            "line": 113,
             "offset": 55
           },
           {
-            "line": 104,
-            "offset": 61
+            "line": 114,
+            "offset": 59
           },
           {
-            "line": 109,
+            "line": 115,
             "offset": 63
           },
           {
-            "line": 110,
+            "line": 117,
             "offset": 64
           },
           {
-            "line": 112,
-            "offset": 68
+            "line": 119,
+            "offset": 70
           },
           {
-            "line": 113,
+            "line": 124,
             "offset": 72
           },
           {
-            "line": 116,
+            "line": 125,
             "offset": 73
           },
           {
-            "line": 117,
+            "line": 127,
             "offset": 77
           },
           {
-            "line": 120,
-            "offset": 78
+            "line": 128,
+            "offset": 81
           },
           {
-            "line": 78,
+            "line": 131,
             "offset": 82
           },
           {
-            "line": 127,
-            "offset": 84
+            "line": 132,
+            "offset": 86
           },
           {
-            "line": 128,
-            "offset": 88
+            "line": 135,
+            "offset": 87
           },
           {
-            "line": 130,
-            "offset": 92
+            "line": 90,
+            "offset": 91
+          },
+          {
+            "line": 142,
+            "offset": 93
+          },
+          {
+            "line": 143,
+            "offset": 97
+          },
+          {
+            "line": 145,
+            "offset": 101
           }
         ],
         "max_locals": 5,
@@ -3294,25 +3492,21 @@
             "type": "append_frame"
           },
           {
-            "index": 61,
+            "index": 64,
+            "type": "same"
+          },
+          {
+            "index": 70,
             "info": 1,
             "type": "chop_frame"
           },
           {
-            "index": 63,
+            "index": 72,
             "info": 1,
             "type": "chop_frame"
           },
           {
-            "index": 68,
-            "type": "same"
-          },
-          {
-            "index": 73,
-            "type": "same"
-          },
-          {
-            "index": 78,
+            "index": 77,
             "type": "same"
           },
           {
@@ -3320,7 +3514,15 @@
             "type": "same"
           },
           {
-            "index": 84,
+            "index": 87,
+            "type": "same"
+          },
+          {
+            "index": 91,
+            "type": "same"
+          },
+          {
+            "index": 93,
             "info": 1,
             "type": "chop_frame"
           }
@@ -5180,143 +5382,143 @@
         ],
         "lines": [
           {
-            "line": 135,
+            "line": 150,
             "offset": 0
           },
           {
-            "line": 136,
+            "line": 151,
             "offset": 3
           },
           {
-            "line": 137,
+            "line": 152,
             "offset": 9
           },
           {
-            "line": 138,
+            "line": 153,
             "offset": 19
           },
           {
-            "line": 139,
+            "line": 154,
             "offset": 34
           },
           {
-            "line": 140,
+            "line": 155,
             "offset": 38
           },
           {
-            "line": 141,
+            "line": 156,
             "offset": 41
           },
           {
-            "line": 142,
+            "line": 157,
             "offset": 49
           },
           {
-            "line": 143,
+            "line": 158,
             "offset": 53
           },
           {
-            "line": 145,
+            "line": 160,
             "offset": 59
           },
           {
-            "line": 138,
+            "line": 153,
             "offset": 73
           },
           {
-            "line": 147,
+            "line": 162,
             "offset": 75
           },
           {
-            "line": 148,
+            "line": 163,
             "offset": 76
           },
           {
-            "line": 150,
+            "line": 165,
             "offset": 77
           },
           {
-            "line": 151,
+            "line": 166,
             "offset": 81
           },
           {
-            "line": 152,
+            "line": 167,
             "offset": 84
           },
           {
-            "line": 153,
+            "line": 168,
             "offset": 88
           },
           {
-            "line": 154,
+            "line": 169,
             "offset": 91
           },
           {
-            "line": 155,
+            "line": 170,
             "offset": 95
           },
           {
-            "line": 156,
+            "line": 171,
             "offset": 99
           },
           {
-            "line": 157,
+            "line": 172,
             "offset": 103
           },
           {
-            "line": 158,
+            "line": 173,
             "offset": 121
           },
           {
-            "line": 159,
+            "line": 174,
             "offset": 128
           },
           {
-            "line": 160,
+            "line": 175,
             "offset": 132
           },
           {
-            "line": 162,
+            "line": 177,
             "offset": 139
           },
           {
-            "line": 163,
+            "line": 178,
             "offset": 145
           },
           {
-            "line": 164,
+            "line": 179,
             "offset": 150
           },
           {
-            "line": 166,
+            "line": 181,
             "offset": 165
           },
           {
-            "line": 170,
+            "line": 185,
             "offset": 170
           },
           {
-            "line": 167,
+            "line": 182,
             "offset": 171
           },
           {
-            "line": 168,
+            "line": 183,
             "offset": 172
           },
           {
-            "line": 169,
+            "line": 184,
             "offset": 177
           },
           {
-            "line": 162,
+            "line": 177,
             "offset": 178
           },
           {
-            "line": 172,
+            "line": 187,
             "offset": 180
           },
           {
-            "line": 174,
+            "line": 189,
             "offset": 183
           }
         ],
@@ -5851,7 +6053,7 @@
         "exceptions": [],
         "lines": [
           {
-            "line": 136,
+            "line": 151,
             "offset": 0
           }
         ],
@@ -5898,37 +6100,34 @@
             "offset": 0,
             "opr": "push",
             "value": {
-              "type": "class",
-              "value": {
-                "kind": "class",
-                "name": "jpamb/cases/Simple"
-              }
+              "type": "integer",
+              "value": 17
             }
           },
           {
-            "offset": 3,
-            "opr": "push",
-            "value": {
-              "type": "class",
-              "value": {
-                "kind": "class",
-                "name": "jpamb/cases/Loops"
-              }
+            "dim": 1,
+            "offset": 2,
+            "opr": "newarray",
+            "type": {
+              "kind": "class",
+              "name": "java/lang/Class"
             }
+          },
+          {
+            "offset": 5,
+            "opr": "dup",
+            "words": 1
           },
           {
             "offset": 6,
             "opr": "push",
             "value": {
-              "type": "class",
-              "value": {
-                "kind": "class",
-                "name": "jpamb/cases/Tricky"
-              }
+              "type": "integer",
+              "value": 0
             }
           },
           {
-            "offset": 9,
+            "offset": 7,
             "opr": "push",
             "value": {
               "type": "class",
@@ -5939,29 +6138,54 @@
             }
           },
           {
+            "offset": 10,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 11,
+            "opr": "dup",
+            "words": 1
+          },
+          {
             "offset": 12,
             "opr": "push",
             "value": {
-              "type": "class",
-              "value": {
-                "kind": "class",
-                "name": "jpamb/cases/Strings"
-              }
+              "type": "integer",
+              "value": 1
             }
           },
           {
-            "offset": 15,
+            "offset": 13,
             "opr": "push",
             "value": {
               "type": "class",
               "value": {
                 "kind": "class",
-                "name": "jpamb/cases/Dependent"
+                "name": "jpamb/cases/BitOperations"
               }
             }
           },
           {
+            "offset": 16,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 17,
+            "opr": "dup",
+            "words": 1
+          },
+          {
             "offset": 18,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 2
+            }
+          },
+          {
+            "offset": 19,
             "opr": "push",
             "value": {
               "type": "class",
@@ -5972,18 +6196,83 @@
             }
           },
           {
-            "offset": 21,
+            "offset": 22,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 23,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 24,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 3
+            }
+          },
+          {
+            "offset": 25,
             "opr": "push",
             "value": {
               "type": "class",
               "value": {
                 "kind": "class",
-                "name": "jpamb/cases/Group21Cases"
+                "name": "jpamb/cases/Dependent"
               }
             }
           },
           {
-            "offset": 24,
+            "offset": 28,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 29,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 30,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 4
+            }
+          },
+          {
+            "offset": 31,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Extended"
+              }
+            }
+          },
+          {
+            "offset": 34,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 35,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 36,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 5
+            }
+          },
+          {
+            "offset": 37,
             "opr": "push",
             "value": {
               "type": "class",
@@ -5994,44 +6283,339 @@
             }
           },
           {
+            "offset": 40,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 41,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 42,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 6
+            }
+          },
+          {
+            "offset": 44,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Group21Cases"
+              }
+            }
+          },
+          {
+            "offset": 47,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 48,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 49,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 7
+            }
+          },
+          {
+            "offset": 51,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Loops"
+              }
+            }
+          },
+          {
+            "offset": 54,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 55,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 56,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 8
+            }
+          },
+          {
+            "offset": 58,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/MagicConstants"
+              }
+            }
+          },
+          {
+            "offset": 61,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 62,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 63,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 9
+            }
+          },
+          {
+            "offset": 65,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Operators"
+              }
+            }
+          },
+          {
+            "offset": 68,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 69,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 70,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 10
+            }
+          },
+          {
+            "offset": 72,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Overflow"
+              }
+            }
+          },
+          {
+            "offset": 75,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 76,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 77,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 11
+            }
+          },
+          {
+            "offset": 79,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Randomness"
+              }
+            }
+          },
+          {
+            "offset": 82,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 83,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 84,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 12
+            }
+          },
+          {
+            "offset": 86,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Simple"
+              }
+            }
+          },
+          {
+            "offset": 89,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 90,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 91,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 13
+            }
+          },
+          {
+            "offset": 93,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Strings"
+              }
+            }
+          },
+          {
+            "offset": 96,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 97,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 98,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 14
+            }
+          },
+          {
+            "offset": 100,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/Tricky"
+              }
+            }
+          },
+          {
+            "offset": 103,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 104,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 105,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 15
+            }
+          },
+          {
+            "offset": 107,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/advanced/CWE470"
+              }
+            }
+          },
+          {
+            "offset": 110,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
+            "offset": 111,
+            "opr": "dup",
+            "words": 1
+          },
+          {
+            "offset": 112,
+            "opr": "push",
+            "value": {
+              "type": "integer",
+              "value": 16
+            }
+          },
+          {
+            "offset": 114,
+            "opr": "push",
+            "value": {
+              "type": "class",
+              "value": {
+                "kind": "class",
+                "name": "jpamb/cases/advanced/CWE502"
+              }
+            }
+          },
+          {
+            "offset": 117,
+            "opr": "array_store",
+            "type": "ref"
+          },
+          {
             "access": "static",
             "method": {
               "args": [
                 {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
-                },
-                {
-                  "kind": "class",
-                  "name": "java/lang/Object"
+                  "kind": "array",
+                  "type": {
+                    "kind": "class",
+                    "name": "java/lang/Object"
+                  }
                 }
               ],
               "is_interface": true,
@@ -6045,7 +6629,7 @@
                 "name": "java/util/List"
               }
             },
-            "offset": 27,
+            "offset": 118,
             "opr": "invoke"
           },
           {
@@ -6057,12 +6641,12 @@
                 "name": "java/util/List"
               }
             },
-            "offset": 30,
+            "offset": 121,
             "opr": "put",
             "static": true
           },
           {
-            "offset": 33,
+            "offset": 124,
             "opr": "return",
             "type": null
           }
@@ -6072,10 +6656,18 @@
           {
             "line": 18,
             "offset": 0
+          },
+          {
+            "line": 19,
+            "offset": 70
+          },
+          {
+            "line": 18,
+            "offset": 72
           }
         ],
         "max_locals": 0,
-        "max_stack": 9,
+        "max_stack": 4,
         "stack_map": null
       },
       "default": null,
