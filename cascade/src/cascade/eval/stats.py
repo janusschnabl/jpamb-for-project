@@ -1,14 +1,11 @@
-"""A dependency-free Mann-Whitney U test (normal approximation with tie and
-continuity correction), so the evaluation does not need scipy for one test."""
+"""A Mann-Whitney U test (normal approximation with tie and
+continuity correction)."""
 
 import math
 from collections import Counter
 
 
 def mannwhitneyu(x: list[float], y: list[float]) -> tuple[float, float]:
-    """Two-sided Mann-Whitney U test. Returns (U, p), U being the statistic
-    for x. Matches scipy.stats.mannwhitneyu(x, y) within the normal
-    approximation scipy itself falls back to once a sample has ties."""
     n1, n2 = len(x), len(y)
     if n1 == 0 or n2 == 0:
         raise ValueError("both samples must be non-empty")

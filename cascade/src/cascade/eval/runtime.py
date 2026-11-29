@@ -1,7 +1,5 @@
 """Cost of the cascade's early exit: how much time does it save over running
 every tier on every query, regardless of what an earlier tier already decided?
-
-    PYTHONPATH=cascade/src:solutions/fuzzer/src uv run python -m cascade.eval.runtime
 """
 
 import contextlib

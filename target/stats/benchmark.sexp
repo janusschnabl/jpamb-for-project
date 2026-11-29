@@ -3079,10 +3079,10 @@
   :"jpamb.cases.Simple.checkBeforeDivideByN:(I)I" (control
     :coverage (
       :"jpamb.cases.Simple.checkBeforeDivideByN:(I)I" (coverage
-        :reachable (0 1 2 3 4 8 9 10 11)
+        :reachable (0 1 2 3 4 5 6 7 8 9 10 11)
       )
     )
-    :results (ok)
+    :results ("assertion error" ok)
   )
   :"jpamb.cases.Simple.checkBeforeDivideByN!(0)I" (control
     :coverage (

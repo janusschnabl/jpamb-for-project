@@ -1,11 +1,9 @@
-"""RQ1: safety-net coverage against JPAMB's own ground truth (`@Case`
+"""Safety-net coverage against JPAMB's own ground truth (`@Case`
 annotations, via target/stats/cases.txt), independent of `jpamb analyse`'s
 benchmark.sexp path. Reports, per outcome, how many queries the cascade
 proves impossible (Tier 0-1), witnesses (Tier 2), resolves with a verified
 guard (Tier 3), or leaves undecided - and checks that no "no" or "yes" is
 ever contradicted by the ground truth (soundness / witness correctness).
-
-    PYTHONPATH=cascade/src:solutions/fuzzer/src uv run python -m cascade.eval.coverage
 """
 
 import collections
@@ -19,8 +17,6 @@ from cascade.tier3.run import case_methods
 
 ROOT = Path(__file__).parents[4]
 
-# The three outcomes the proposal and the paper's Table 3 score. ok, null
-# pointer and non-termination are explicitly out of scope.
 IN_SCOPE = {"divide by zero", "out of bounds", "assertion error"}
 
 
